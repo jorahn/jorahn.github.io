@@ -60,8 +60,7 @@ export class ReasoningComponent {
         const mappedModel = modelMap[modelParam.toLowerCase()];
         if (mappedModel) {
           modelSelect.value = mappedModel;
-          // Trigger model switch
-          await this.switchModel(mappedModel);
+          // The model itself loads after the click on the load button (app.js reads the same URL parameter).
         }
       }
     }

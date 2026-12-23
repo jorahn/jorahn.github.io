@@ -231,9 +231,9 @@ export class BenchmarkComponent {
         description: "Single-position best move accuracy from ChessBench (Google DeepMind) data. Currently achieving 37% - implementation under review to reach published 49% target.",
         citation: "Ruoss et al. 2024. Grandmaster-level chess without search. arXiv:2402.04494",
         links: [
-          { url: "https://arxiv.org/abs/2402.04494", text: "📄 Paper (arXiv:2402.04494)", class: "paper-link" },
-          { url: "https://github.com/google-deepmind/searchless_chess", text: "💻 Code Repository", class: "code-link" },
-          { url: "https://storage.googleapis.com/searchless_chess/data/puzzles.csv", text: "📊 Original Dataset", class: "data-link" }
+          { url: "https://arxiv.org/abs/2402.04494", text: "Paper (arXiv:2402.04494)", class: "paper-link" },
+          { url: "https://github.com/google-deepmind/searchless_chess", text: "Code Repository", class: "code-link" },
+          { url: "https://storage.googleapis.com/searchless_chess/data/puzzles.csv", text: "Original Dataset", class: "data-link" }
         ],
         originalFormat: `Preprocessed dataset with "text" and "label" columns
 text: processed_fen + "[CLS]", label: "h4f2"`,
@@ -250,9 +250,9 @@ text: processed_fen + "[CLS]", label: "h4f2"`,
         description: "Tactical puzzle evaluation sourced from the ChessBench release. Tests multi-move tactical sequences with checkmate fallback.",
         citation: "Ruoss et al. 2024. Grandmaster-level chess without search. arXiv:2402.04494",
         links: [
-          { url: "https://arxiv.org/abs/2402.04494", text: "📄 Paper (arXiv:2402.04494)", class: "paper-link" },
-          { url: "https://github.com/google-deepmind/searchless_chess", text: "💻 Code Repository", class: "code-link" },
-          { url: "https://storage.googleapis.com/searchless_chess/data/puzzles.csv", text: "📊 Original Dataset", class: "data-link" }
+          { url: "https://arxiv.org/abs/2402.04494", text: "Paper (arXiv:2402.04494)", class: "paper-link" },
+          { url: "https://github.com/google-deepmind/searchless_chess", text: "Code Repository", class: "code-link" },
+          { url: "https://storage.googleapis.com/searchless_chess/data/puzzles.csv", text: "Original Dataset", class: "data-link" }
         ],
         originalFormat: `PuzzleId,Rating,PGN,Solution,FEN,Moves
 00MTG,669,1. e4 e5...,Bf2+ Rxf2...,4r1k1/2p1q...,h4f2 f1f2 e2f2`,
@@ -269,9 +269,9 @@ text: processed_fen + "[CLS]", label: "h4f2"`,
         description: "Checkmate puzzle solve rate from Google's BIG-bench evaluation suite. Tests model's tactical ability to find immediate checkmate solutions.",
         citation: "Srivastava et al. 2023. Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models. Trans. Mach. Learn. Res.",
         links: [
-          { url: "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/checkmate_in_one", text: "📄 BIG-bench Task", class: "paper-link" },
-          { url: "https://github.com/google/BIG-bench", text: "💻 BIG-bench Repository", class: "code-link" },
-          { url: "https://github.com/google/BIG-bench/raw/main/bigbench/benchmark_tasks/checkmate_in_one/task.json", text: "📊 Original Dataset", class: "data-link" }
+          { url: "https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/checkmate_in_one", text: "BIG-bench Task", class: "paper-link" },
+          { url: "https://github.com/google/BIG-bench", text: "BIG-bench Repository", class: "code-link" },
+          { url: "https://github.com/google/BIG-bench/raw/main/bigbench/benchmark_tasks/checkmate_in_one/task.json", text: "Original Dataset", class: "data-link" }
         ],
         originalFormat: `{"input": "1. d4 d5 2. Nf3...", 
  "target": "Rg5#"}`,
@@ -288,9 +288,9 @@ text: processed_fen + "[CLS]", label: "h4f2"`,
         description: "Tactical move accuracy from Lichess.org community database. Evaluates model's per-position move accuracy in tactical sequences.",
         citation: "Lichess.org puzzle database",
         links: [
-          { url: "https://lichess.org/training", text: "🎯 Lichess Training", class: "paper-link" },
-          { url: "https://database.lichess.org/", text: "💻 Database Portal", class: "code-link" },
-          { url: "https://database.lichess.org/lichess_db_puzzle.csv.zst", text: "📊 Original Dataset (253MB)", class: "data-link" }
+          { url: "https://lichess.org/training", text: "Lichess Training", class: "paper-link" },
+          { url: "https://database.lichess.org/", text: "Database Portal", class: "code-link" },
+          { url: "https://database.lichess.org/lichess_db_puzzle.csv.zst", text: "Original Dataset (253MB)", class: "data-link" }
         ],
         originalFormat: `PuzzleId,FEN,Moves,Rating,Themes,Popularity
 00008,r6k/pp2r2p...b,f2g3 e6e7 b2b1...,1800,"crushing hangingPiece",95`,

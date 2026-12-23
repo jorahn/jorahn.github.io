@@ -1,18 +1,18 @@
-/* RookWorld-specific streaming visualization styles */
+/* Derived from the original on main by gen/restyle_demo_css.py: frame and palette only. */
 .reasoning-trace {
   position: relative;
-  background: var(--code-bg, #1a1a1a);
-  border: 1px solid var(--border, #333);
-  border-radius: 8px;
+  background: var(--code-bg, var(--bg));
+  border: 1px solid var(--border, var(--mut));
+  border-radius: 3px;
   padding: 15px;
   margin: 15px 0;
-  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-family: var(--fu);
   font-size: 0.9rem;
   line-height: 1.5;
   min-height: 300px;
   max-height: 500px;
   overflow-y: auto;
-  color: var(--text, #e0e0e0);
+  color: var(--text, var(--ink));
 }
 
 .live-reasoning-container {
@@ -24,12 +24,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Spinning animation for thinking indicator */
 .thinking-indicator {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--primary, #4A9EFF);
+  color: var(--primary, var(--acc));
   margin: 10px 0;
 }
 
@@ -37,8 +36,8 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: var(--success, #6BCF7F);
+  border: 2px solid var(--rule);
+  border-top-color: var(--success, var(--c6));
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   vertical-align: middle;
@@ -51,7 +50,7 @@
 }
 
 .thinking-text {
-  color: var(--text, #e0e0e0);
+  color: var(--text, var(--ink));
 }
 
 .reasoning-section {
@@ -62,32 +61,32 @@
 }
 
 .prompt-section {
-  border-left-color: var(--primary, #4A9EFF);
-  background: rgba(74, 158, 255, 0.1);
+  border-left-color: var(--primary, var(--acc));
+  background: color-mix(in srgb,var(--acc) 10%,transparent);
 }
 
 .thinking-section {
-  border-left-color: var(--muted, #888);
+  border-left-color: var(--muted, var(--mut));
 }
 
 .moves-section {
-  border-left-color: var(--accent, #FF6B6B);
-  background: rgba(255, 107, 107, 0.1);
+  border-left-color: var(--accent, var(--mark));
+  background: color-mix(in srgb,var(--mark) 10%,transparent);
 }
 
 .evals-section {
-  border-left-color: var(--warning, #FFD93D);
-  background: rgba(255, 217, 61, 0.1);
+  border-left-color: var(--warning, var(--c5));
+  background: color-mix(in srgb,var(--c5) 10%,transparent);
 }
 
 .best-section {
-  border-left-color: var(--success, #6BCF7F);
-  background: rgba(107, 207, 127, 0.1);
+  border-left-color: var(--success, var(--c6));
+  background: color-mix(in srgb,var(--c6) 10%,transparent);
   font-weight: bold;
 }
 
 .thinking-cursor {
-  color: var(--primary, #4A9EFF);
+  color: var(--primary, var(--acc));
   animation: blink 1s infinite;
   font-weight: bold;
 }
@@ -98,13 +97,12 @@
 }
 
 .fen-text {
-  font-family: monospace;
-  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--fu);
+  background: var(--rule);
   padding: 2px 6px;
   border-radius: 4px;
 }
 
-/* Move candidates styling */
 .move-candidates {
   margin-top: 20px;
 }
@@ -123,7 +121,7 @@
   margin: 6px 0;
   background: var(--glass-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 3px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -131,7 +129,6 @@
 .candidate-move:hover {
   background: var(--hover-bg);
   border-color: var(--primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .candidate-move.complete {
@@ -145,20 +142,20 @@
 }
 
 .candidate-move.best-move {
-  background: rgba(33, 150, 243, 0.3);
-  border: 2px solid #2196f3;
+  background: color-mix(in srgb,var(--acc) 30%,transparent);
+  border: 2px solid var(--acc);
   font-weight: bold;
 }
 
 .candidate-move.illegal-move {
-  background: rgba(255, 0, 0, 0.1);
-  border-left: 3px solid #ff4444;
+  background: color-mix(in srgb,var(--mark) 10%,transparent);
+  border-left: 3px solid var(--mark);
   opacity: 0.7;
 }
 
 .illegal-indicator {
   margin-left: auto;
-  color: #ff4444;
+  color: var(--mark);
   font-size: 1rem;
   cursor: help;
 }
@@ -169,7 +166,7 @@
 }
 
 .move-notation {
-  font-family: 'Monaco', 'Menlo', monospace;
+  font-family: var(--fu);
   font-weight: bold;
   font-size: 1rem;
   color: var(--accent);
@@ -177,7 +174,7 @@
 }
 
 .move-eval {
-  font-family: 'Monaco', 'Menlo', monospace;
+  font-family: var(--fu);
   font-size: 0.9rem;
   color: var(--text);
   min-width: 60px;
@@ -195,12 +192,11 @@
 
 .eval-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ff4444 0%, #ffaa00 50%, #44ff44 100%);
+  background: var(--soft);
   transition: width 0.4s ease-out;
   border-radius: 3px;
 }
 
-/* Self-play specific styles */
 .selfplay-content {
   max-width: 1400px;
   margin: 0 auto;
@@ -218,7 +214,7 @@
 .selfplay-reasoning {
   background: var(--glass-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 3px;
   padding: 20px;
   height: fit-content;
   max-height: 600px;
@@ -227,9 +223,9 @@
 
 .live-reasoning {
   background: var(--code-bg);
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 15px;
-  font-family: 'Monaco', 'Menlo', monospace;
+  font-family: var(--fu);
   font-size: 0.85rem;
   line-height: 1.5;
   min-height: 250px;
@@ -251,17 +247,17 @@
 }
 
 .trace-section.moves {
-  background: rgba(255, 107, 107, 0.15);
+  background: color-mix(in srgb,var(--mark) 15%,transparent);
   color: var(--accent);
 }
 
 .trace-section.evals {
-  background: rgba(255, 217, 61, 0.15);
+  background: color-mix(in srgb,var(--c5) 15%,transparent);
   color: var(--warning);
 }
 
 .trace-section.best {
-  background: rgba(107, 207, 127, 0.15);
+  background: color-mix(in srgb,var(--c6) 15%,transparent);
   color: var(--success);
   font-weight: bold;
 }
@@ -272,11 +268,10 @@
   font-weight: bold;
 }
 
-/* Game info panel */
 .game-info {
   background: var(--glass-bg);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 15px;
   margin-top: 15px;
 }
@@ -299,13 +294,10 @@
   color: var(--text);
 }
 
-/* Chess board highlighting */
 .highlight-best {
-  background-color: rgba(107, 207, 127, 0.4) !important;
-  box-shadow: inset 0 0 0 3px rgba(107, 207, 127, 0.8) !important;
+  background-color: color-mix(in srgb,var(--c6) 40%,transparent) !important;
 }
 
-/* Model selector */
 .model-selector {
   margin: 15px 0;
 }
@@ -320,14 +312,13 @@
 .model-selector select {
   width: 100%;
   padding: 10px;
-  border-radius: 6px;
+  border-radius: 3px;
   border: 1px solid var(--border);
   background: var(--glass-bg);
   color: var(--text);
   font-size: 0.9rem;
 }
 
-/* Enhanced loading styles for larger models */
 .loading-details {
   font-size: 0.9rem;
   color: var(--muted);
@@ -346,46 +337,41 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
+  background: var(--soft);
   transition: width 0.3s ease;
   border-radius: 4px;
 }
 
-/* Component header improvements */
-.reasoning-header,
-.selfplay-header {
+.reasoning-header, .selfplay-header {
   text-align: center;
   margin-bottom: 30px;
   padding: 20px;
   background: var(--glass-bg);
-  border-radius: 12px;
+  border-radius: 3px;
   border: 1px solid var(--border);
 }
 
-.reasoning-description,
-.selfplay-description {
+.reasoning-description, .selfplay-description {
   color: var(--muted);
   font-size: 1.1rem;
   margin-top: 10px;
   line-height: 1.4;
 }
 
-/* Status indicators */
 .reasoning-status {
   padding: 8px 12px;
   background: var(--glass-bg);
-  border-radius: 6px;
+  border-radius: 3px;
   font-size: 0.9rem;
   color: var(--muted);
   border: 1px solid var(--border);
 }
 
-/* Environment toggle */
 .environment-toggle {
   margin: 15px 0;
   padding: 15px;
   background: var(--glass-bg);
-  border-radius: 8px;
+  border-radius: 3px;
   border: 1px solid var(--border);
 }
 
@@ -407,7 +393,7 @@
   width: 44px;
   height: 24px;
   background: var(--border);
-  border-radius: 12px;
+  border-radius: 3px;
   transition: background-color 0.3s;
 }
 
@@ -421,7 +407,6 @@
   top: 4px;
   left: 4px;
   transition: transform 0.3s;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .toggle-switch input:checked + .toggle-slider {
@@ -451,18 +436,17 @@
   line-height: 1.4;
 }
 
-/* Error display */
 .error-display {
-  background: rgba(255, 68, 68, 0.1);
-  border: 1px solid rgba(255, 68, 68, 0.3);
-  border-radius: 8px;
+  background: color-mix(in srgb,var(--mark) 10%,transparent);
+  border: 1px solid color-mix(in srgb,var(--mark) 30%,transparent);
+  border-radius: 3px;
   padding: 15px;
   margin: 10px 0;
 }
 
 .error-display h4 {
   margin: 0 0 10px 0;
-  color: var(--error, #ff4444);
+  color: var(--error, var(--mark));
 }
 
 .error-display pre {
@@ -483,7 +467,6 @@
   font-weight: 500;
 }
 
-/* Error display */
 .error-content {
   text-align: center;
   padding: 30px;
@@ -491,13 +474,13 @@
 }
 
 .error-content h2 {
-  color: var(--warning, #FFD93D);
+  color: var(--warning, var(--c5));
   margin-bottom: 15px;
 }
 
 .error-details {
   background: var(--glass-bg);
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 20px;
   margin: 20px 0;
   text-align: left;
@@ -522,7 +505,7 @@
   background: var(--code-bg);
   padding: 2px 6px;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: var(--fu);
   color: var(--accent);
 }
 
@@ -531,7 +514,7 @@
   color: white;
   border: none;
   padding: 12px 24px;
-  border-radius: 6px;
+  border-radius: 3px;
   cursor: pointer;
   font-size: 1rem;
   margin-top: 20px;
@@ -539,10 +522,9 @@
 }
 
 .retry-btn:hover {
-  background: var(--primary-dark, #3a8eef);
+  background: var(--primary-dark, var(--acc));
 }
 
-/* Component visibility */
 .component-container {
   display: none;
 }
@@ -568,40 +550,29 @@
   align-items: start;
 }
 
-/* Responsive design for mobile */
 @media (max-width: 768px) {
-  .reasoning-main,
-  .selfplay-main {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .reasoning-main, .selfplay-main {
+  grid-template-columns: 1fr;
+  gap: 20px;
   }
-
   .board-panel {
-    order: 1;
+  order: 1;
   }
-
-  .reasoning-panel,
-  .selfplay-reasoning {
-    order: 2;
+  .reasoning-panel, .selfplay-reasoning {
+  order: 2;
   }
-
-  .reasoning-trace,
-  .live-reasoning {
-    max-height: 300px;
-    font-size: 0.8rem;
+  .reasoning-trace, .live-reasoning {
+  max-height: 300px;
+  font-size: 0.8rem;
   }
-
   .candidate-move {
-    padding: 8px 10px;
-    gap: 8px;
+  padding: 8px 10px;
+  gap: 8px;
   }
-
   .move-notation {
-    font-size: 0.9rem;
+  font-size: 0.9rem;
   }
-
-  .reasoning-content,
-  .selfplay-content {
-    padding: 15px;
+  .reasoning-content, .selfplay-content {
+  padding: 15px;
   }
 }

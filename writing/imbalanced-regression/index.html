@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Tackling Imbalanced Regression with SMOGN · Jonathan Rahn</title><meta content="Initial Results with Synthetic Minority Over-Sampling Technique for Regression" name="description"/><link href="https://jrahn.com/writing/imbalanced-regression/" rel="canonical"/><link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/><script>{let s=null;try{s=localStorage.getItem('theme')}catch(x){}const h=location.hash.slice(1);if(h==='dark'||h==='light')s=h;if(s==='dark'||s==='light')document.documentElement.dataset.theme=s}</script><link href="/assets/fonts/fonts.css" rel="stylesheet"/><link href="/assets/site.css" rel="stylesheet"/><link href="/assets/essay.css" rel="stylesheet"/><script defer="" src="/assets/theme.js"></script><meta content="article" property="og:type"/><meta content="Tackling Imbalanced Regression with SMOGN" property="og:title"/><meta content="Initial Results with Synthetic Minority Over-Sampling Technique for Regression" property="og:description"/><meta content="https://jrahn.com/writing/imbalanced-regression/" property="og:url"/><meta content="https://jrahn.com/writing/imbalanced-regression/skewed_target.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/></head><body><div class="col"><header><a aria-label="fan-in, home" class="brand" href="/"><svg aria-hidden="true" viewbox="0 0 32 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2"><path d="M1 2 L25 12"></path><path d="M1 7 L25 12"></path><path d="M1 12 L25 12"></path><path d="M1 17 L25 12"></path><path d="M1 22 L25 12"></path></g><circle cx="28" cy="12" fill="var(--dot)" r="3.6"></circle></svg><b>fan-in</b><span><i>Jonathan Rahn</i><i class="dot"> · </i><i>decoding the residual stream</i></span></a><nav aria-label="Main"><a href="/">Home</a><a href="/projects/">Projects</a><a aria-current="page" href="/writing/">Writing</a><a href="/years/">Years</a><button class="tsw" id="tsw" type="button">Dark</button></nav></header><main><article class="essay post2021"><div class="ph"><div class="meta kept">2021, kept as written · <time datetime="2021-08-24">24 August 2021</time></div><h1>Tackling Imbalanced Regression with SMOGN</h1><p class="dek">Initial Results with Synthetic Minority Over-Sampling Technique for Regression</p></div>
+<p>Imbalanced data is ubiquitous in practice and both research and high quality
+<a href="https://github.com/scikit-learn-contrib/imbalanced-learn">open source software</a>
+exist for dealing with Imbalanced Classification tasks. Generally speaking, the main approaches
+are under-sampling observations from classes that are observed frequently or over-sampling
+observations from rare classes to achieve a balanced distribution of labels. This can be
+done in naive ways (sampling with replacement) or in more sophisticated ways, e.g. by creating
+synthetic observations based on real observations with interpolations or added noise.</p>
+<p>When working on a Regression problem with highly skewed target variable distribution, I’ve found
+it much more difficult to come up with useful approaches vs. Classification. After some research,
+I have settled on three options to test individually and in combination:</p>
+<ol><li><a href="https://scikit-learn.org/stable/auto_examples/compose/plot_transformed_target.html">LogTransform</a> of the Target Variable</li><li><a href="https://github.com/nickkunz/smogn">Synthetic Minority Over-Sampling Technique for Regression</a> - SMOGN</li><li><a href="https://github.com/YyzHarry/imbalanced-regression">Deep Imbalanced Regression</a> - DIR</li></ol>
+<p>LogTransform is in my standard toolbox and helped to boost performance as expected. But
+the imbalance/distribution was still skewed and far from normally distributed and thus
+predictions still centered in the range of most frequent observations. My Ridge, Gradient
+Boosting and FC-DNN models would completely ignore a significant range of (rare) target
+values in their predictions. Problem not solved!</p>
+<p>Preprocessing the data with SMOGN took around 10 minuts and (applied in combination with LogTransform) lead to a
+slightly worse MAPE performance, but a much better coverage of the entire target value range. SMOGN provides
+roughly <a href="https://github.com/nickkunz/smogn/tree/master/examples">three stages</a>
+of customization for the re-sampling process. I’d characterize these as automated, automated within bounds
+and manual. So far I’ve tested the automated preprocessing and while I’m satisfied with the result,
+the new distribution is multimodal and still not ideal for training. But I’m optimistic that
+adding bounds or going for fully manual configuration of the re-sampling should lead to
+further improvements. Problem still not solved, but a step in the right direction.</p>
+<div class="post-table"><table class="imgtable"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody><tr><td><figure class="img"><img alt="Histogram of the target before resampling: most observations sit at low values, with a long thin tail to the right" height="597" loading="lazy" src="/writing/imbalanced-regression/skewed_target.png" width="867"/><figcaption>Skewed Target Variable</figcaption></figure></td><td><figure class="img"><img alt="Histogram of the target after automatic SMOGN: the tail is fuller, but the distribution has several peaks" height="600" loading="lazy" src="/writing/imbalanced-regression/target_auto_smogn.png" width="877"/><figcaption>Target Variable after auto SMOGN</figcaption></figure></td></tr></tbody></table></div>
+<p>On my dataset, the total number of observations was reduced by ~20% after SMOGN upsampled rare observations
+with noise and downsampled the frequent ones. Having taken care of all other preprocessing (missing data, numeric
+representations etc.), the number of columns was not affected. Missing values would have resulted in dropped
+columns. Lastly, I’ve compared a 2D PCA-plot of the original preprocessed dataset and the same dataset
+after additional re-sampling with SMOGN and found the scatterplots to overlap very well.</p>
+<figure class="img"><img alt="2D PCA scatter plot: the original data (blue) and the SMOGN-resampled data (orange) overlap closely" height="251" loading="lazy" src="/writing/imbalanced-regression/pca_compare.png" width="374"/><figcaption>PCA scatter plots</figcaption></figure>
+<p>So far, I’ve not tried to apply DIR, as it seems a bit less straightforward, consisting of label smoothing
+and feature smoothing as separate steps. Also the examples include integration into the PyTorch model and training loop.
+So this might not be applicable to the Ridge and Gradient Boosting models I keep running for comparison,
+but a learning resampling instead of static one-off preprocessing, could yield even better results.</p>
+</article></main><footer><a href="https://github.com/jorahn">GitHub</a><a href="https://huggingface.co/jrahn">Hugging Face</a><a href="https://www.linkedin.com/in/jonrahn/">LinkedIn</a></footer></div></body></html>

@@ -1,0 +1,149 @@
+/* Writing pages (worker B): the essay and the 2021 archive posts, in the site's frame.
+   Uses the tokens from /assets/site.css; the old essay variable names map onto them. */
+.essay{--paper:var(--bg);--muted:var(--mut);--panel:var(--soft);--accent:var(--acc);--accent-soft:var(--bar);--e1:var(--s4);--e2:var(--s5)}
+.essay .ph{padding:44px 0 8px}
+.essay .dek{font-style:italic}
+.essay strong{font-weight:600}
+.essay em{font-style:italic}
+.essay ul,.essay ol{margin:0 0 18px;padding-left:1.3em}
+.essay li{margin:0 0 7px}
+.essay li::marker{color:var(--mut)}
+.essay ol li::marker{font:500 .8em var(--fu)}
+.essay h3{font:600 1.08em/1.35 var(--fb);margin:30px 0 10px}
+
+/* TL;DR and asides */
+.essay .tldr .label{font:600 14px/1 var(--fu);color:var(--mut);display:block;margin:0 0 8px}
+.essay details.aside{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:26px 0 30px}
+.essay details.aside>summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.essay details.aside>summary::-webkit-details-marker{display:none}
+.essay details.aside>summary .label{font:500 14px/1.4 var(--fu);color:var(--acc)}
+.essay details.aside>summary .label::before{content:"+ "}
+.essay details.aside[open]>summary .label::before{content:"\2013  "}
+.essay details.aside>summary .hint{font-size:.88em;color:var(--mut);line-height:1.45}
+.essay details.aside>summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.essay details.aside .body{padding:0 0 10px;font-size:.93em;line-height:1.55}
+.essay .aside dl{margin:0 0 8px;border-top:1px solid var(--rule)}
+.essay .aside dl{display:grid;grid-template-columns:7em minmax(0,1fr);column-gap:16px}
+.essay .aside dt{font:500 14px/1.6 var(--fu);color:var(--mut);padding:9px 0;border-bottom:1px solid var(--rule)}
+.essay .aside dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule)}
+.essay .primer .body>p{margin:0 0 14px}
+.essay .primer figure.loop{margin:6px 0 20px;color:var(--ink);overflow-x:auto}
+.essay .primer figure.loop svg{display:block;width:100%;min-width:440px;max-width:580px;height:auto;margin-inline:auto}
+.essay .primer figure.loop text{font-family:var(--fu)}
+.essay .primer-list{list-style:none;padding:0;margin:0 0 14px;counter-reset:pr;display:grid;gap:10px}
+.essay .primer-list li{counter-increment:pr;position:relative;margin:0;padding:0 0 0 2.4em}
+.essay .primer-list li::before{content:counter(pr,decimal-leading-zero);position:absolute;left:0;top:.25em;font:500 .8em var(--fu);color:var(--acc)}
+.essay .primer .kit{font:13.5px/1.55 var(--fu);color:var(--mut);border-top:1px solid var(--rule);padding-top:10px}
+
+/* The three beliefs and the numbered sections */
+.essay .beliefs{list-style:none;padding:0;margin:4px 0 24px;counter-reset:belief;border-top:1px solid var(--rule)}
+.essay .beliefs li{counter-increment:belief;display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;margin:0;padding:9px 0;border-bottom:1px solid var(--rule);font:italic 500 1.12em/1.35 var(--fd)}
+.essay .beliefs li::before{content:counter(belief);font:500 14px var(--fu);font-style:normal;color:var(--acc)}
+.essay h2 .num{font:500 .55em var(--fu);font-style:normal;color:var(--acc);vertical-align:.25em;margin-right:.6em}
+
+/* Formula, stats, notes, closing */
+.essay .formula{font:500 1em/1.45 var(--fu);text-align:center;padding:16px 10px;margin:0 0 18px;background:var(--soft);overflow-x:auto}
+.essay .formula .op{color:var(--acc);padding-inline:.2em}
+.essay .stat{font:400 .86em var(--fu);font-variant-numeric:tabular-nums lining-nums}
+.essay p.note{background:none;text-align:left;padding:0;font:14.5px/1.55 var(--fu);color:var(--mut);margin:0 0 20px}
+.essay .closing{font:italic 500 1.4em/1.25 var(--fd);margin:34px 0 18px;padding-top:16px;border-top:1px solid var(--rule)}
+.essay code{font:.84em/1.5 var(--fu);background:var(--soft);padding:.08em .3em;border-radius:2px}
+
+/* Measured table */
+.essay .table-wrap{overflow-x:auto;margin:22px 0 10px}
+.essay .table-wrap table{font:15px/1.45 var(--fb);font-variant-numeric:lining-nums tabular-nums}
+.essay caption{text-align:left;font:500 14px/1.3 var(--fu);color:var(--mut);padding:0 0 8px;border-bottom:1px solid var(--ink)}
+.essay .table-wrap td{padding:9px 10px;color:var(--ink)}
+.essay .table-wrap td:first-child{padding-left:0;color:var(--mut)}
+.essay .table-wrap td:last-child{padding-right:0}
+.essay td.v{font:500 14px/1.45 var(--fu);white-space:nowrap;text-align:right}
+.essay td.v small{display:block;white-space:normal;font:400 13px/1.4 var(--fu);color:var(--mut)}
+
+/* Photos */
+.essay figure{margin-inline:0}
+.essay figure.photo{margin:26px 0 30px}
+.essay figure.photo img{display:block;width:100%;height:auto;background:var(--soft)}
+.essay figure.photo.narrow{max-width:26em;margin-inline:auto}
+.essay figure.photo .row{display:flex;gap:8px;align-items:flex-start;font:inherit}
+.essay figure.photo .row>div{min-width:0}
+.essay figure.hero{margin:0 0 28px}
+.essay figcaption{font:13.5px/1.5 var(--fu);color:var(--mut);margin-top:10px}
+
+/* Charts */
+.essay figure.chart{margin:26px 0 32px;position:relative}
+.essay .chart-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font:12.5px/1.4 var(--fu);color:var(--mut);margin-bottom:8px}
+.essay .chart-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.essay .chart-legend .k1{background:var(--e1)}
+.essay .chart-legend .k2{background:var(--e2)}
+.essay .chart-legend .k3{background:var(--mut);opacity:.5}
+.essay .chart-legend .k4{background:var(--mut);opacity:.55}
+.essay .chart-legend .k5{background:none;border-top:2px solid var(--mut);border-radius:0;height:0;width:14px;vertical-align:3px}
+.essay .chart-legend .k6{background:var(--bg);border:1.4px solid var(--mut)}
+.essay .scroll{overflow-x:auto;margin:0}
+.essay svg.prog{display:block;width:100%;min-width:520px;height:auto;font-family:var(--fu);overflow:visible;touch-action:pan-y}
+.essay svg.prog .grid{stroke:var(--rule);stroke-width:1}
+.essay svg.prog .tick{fill:var(--mut);font-size:11px}
+.essay svg.prog .lab{font-size:10.5px}
+.essay svg.prog .ref{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:2 4}
+.essay svg.prog .ref.goal{stroke-dasharray:7 5}
+.essay svg.prog .reflab{fill:var(--mut);font-size:11px}
+.essay svg.prog .hist{fill:var(--mut);opacity:.45}
+.essay svg.prog .s1{fill:none;stroke:var(--e1);stroke-width:2;stroke-linejoin:round}
+.essay svg.prog .s1d{fill:var(--e1);stroke:var(--bg);stroke-width:2}
+.essay svg.prog .s2{fill:none;stroke:var(--e2);stroke-width:2;stroke-linejoin:round}
+.essay svg.prog .s2d{fill:var(--e2);stroke:var(--bg);stroke-width:2}
+.essay svg.prog .dl{fill:var(--ink);font-size:12px}
+.essay svg.prog .dlv{font-weight:500}
+.essay svg.prog .front{fill:none;stroke:var(--mut);stroke-width:1.5;opacity:.8}
+.essay svg.prog .pt.closed{fill:var(--mut);opacity:.5}
+.essay svg.prog .pt.open{fill:var(--bg);stroke:var(--mut);stroke-width:1.4}
+.essay svg.prog circle:hover{stroke:var(--ink)}
+.essay svg.prog circle.hot{stroke:var(--ink);stroke-width:2;opacity:1}
+.essay .chart-tip{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 10px));background:var(--ink);color:var(--bg);font:12px/1.3 var(--fu);padding:5px 8px;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:2}
+.essay .chart-tip.on{opacity:1}
+
+/* The acoustic box section drawing */
+.essay figure.boxfig{margin:26px 0 32px;color:var(--ink)}
+.essay svg.section{display:block;width:100%;min-width:500px;height:auto;font-family:var(--fu)}
+.essay svg.section .wood{fill:var(--bar);stroke:currentColor;stroke-width:1}
+.essay svg.section .stand{fill:none;stroke:var(--mut);stroke-width:1;stroke-dasharray:2 2}
+.essay svg.section .fanplate{fill:var(--bg);stroke:currentColor;stroke-width:1;stroke-dasharray:4 3}
+.essay svg.section .srv{fill:var(--soft);stroke:currentColor;stroke-width:1.2}
+.essay svg.section .air{fill:none;stroke:var(--e1);stroke-width:2.2;stroke-linejoin:round}
+.essay svg.section marker path{fill:var(--e1)!important}
+.essay svg.section .dim{stroke:var(--mut);stroke-width:1}
+.essay svg.section .lbl{fill:var(--mut);font-size:11px}
+.essay svg.section .lbl.strong{fill:var(--e1);font-weight:500}
+.essay svg.section .srvl{fill:var(--ink);font-size:12px}
+.essay figure.boxfig .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.essay figure.boxfig .steps div{background:#fffff0;overflow:hidden}
+.essay figure.boxfig .steps img{display:block;width:100%;height:96px;object-fit:contain}
+.essay figure.boxfig .steps span{display:block;font:11px/1.3 var(--fu);color:#5a6668;text-align:center;padding:0 0 6px}
+
+/* Footnotes: site.css styles .fn as a footnote block; the essay's markers are sup.fn */
+.essay sup.fn{font:500 12px/0 var(--fu);border:0;margin:0 0 0 1px;padding:0;color:inherit}
+.essay sup.fn a{text-decoration:none;padding:0 1px}
+.essay .footnotes{font:14.5px/1.55 var(--fu);color:var(--mut);border-top:1px solid var(--rule);margin-top:34px;padding-top:12px}
+.essay .footnotes ol{padding-left:1.3em;margin:0}
+.essay .footnotes a.back{margin-left:6px;text-decoration:none}
+
+/* 2021 archive posts */
+.essay .kept{font:13.5px/1.6 var(--fu);color:var(--mut)}
+.essay figure.img{margin:22px 0 26px}
+.essay figure.img img{display:block;max-width:100%;height:auto;margin-inline:auto;background:var(--soft)}
+.essay figure.img figcaption{text-align:center}
+.essay .imgtable td,.essay .imgtable th{text-align:center;vertical-align:top}
+.essay .imgtable figure{margin:0}
+.essay .imgtable img{display:block;width:100%;height:auto}
+.essay .imgtable figcaption{margin-top:6px;font-size:12.5px}
+.essay .post-table{overflow-x:auto;margin:0 0 22px}
+.essay p.tweet{font:14.5px/1.55 var(--fu);color:var(--mut)}
+
+@media(max-width:640px){
+.essay .aside dl{grid-template-columns:minmax(0,1fr)}
+.essay .aside dt{border-bottom:0;padding-bottom:0}
+.essay .aside dd{padding-top:2px}
+.essay td.v{white-space:normal}
+.essay figure.boxfig .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.essay .beliefs li{font-size:1.05em;grid-template-columns:1.8em minmax(0,1fr)}
+}

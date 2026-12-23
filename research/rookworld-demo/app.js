@@ -16,8 +16,17 @@ class RookWorldApp {
     // Initialize the component
     await this.components.reasoning.init();
 
-    // Start loading the model in background
-    this.loadModelInBackground();
+    // The model is 285 MB: start the download only after a click on the gate button.
+    const loadBtn = document.getElementById('load-model-btn');
+    if (loadBtn) {
+      loadBtn.addEventListener('click', () => {
+        loadBtn.disabled = true;
+        document.getElementById('loading-overlay')?.classList.add('is-loading');
+        this.loadModelInBackground();
+      }, { once: true });
+    } else {
+      this.loadModelInBackground();
+    }
   }
 
   // Component navigation removed - single component mode

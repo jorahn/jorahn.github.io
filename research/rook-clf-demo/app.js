@@ -7,19 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const componentManager = new ComponentManager();
   await componentManager.init();
   
-  // Set up mobile navigation (for the main nav, not component nav)
-  document.getElementById('navToggle').addEventListener('click', function() {
-    this.classList.toggle('active');
-    document.getElementById('navLinks').classList.toggle('active');
-  });
-
-  // Close mobile menu when clicking a link
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('navToggle').classList.remove('active');
-      document.getElementById('navLinks').classList.remove('active');
-    });
-  });
+  // (The old mobile-nav toggle was removed with the old header; the site shell has no hamburger.)
   
   console.log('ROOK-CLF Demo App initialized');
 });

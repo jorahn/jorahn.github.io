@@ -1,0 +1,127 @@
+/* Browser demos (worker C): /research/rook-clf-demo/ and /research/rookworld-demo/.
+   Loaded after site.css and the demo's own styles.css; frame and palette only. */
+
+/* the app is wider than the reading column; the shell column is closed before it */
+.demo-intro{padding-bottom:0}
+.demo-intro .dek{margin-bottom:12px}
+.demo-links{font:13.5px/1.6 var(--fu);color:var(--mut);margin:0 0 18px}
+main.demo-app{width:100%;max-width:1220px;margin:0 auto;padding:0 max(16px,2vw) 8px;box-sizing:border-box;
+  font:15px/1.5 var(--fu);font-variant-numeric:tabular-nums lining-nums;color:var(--ink);display:block}
+.demo-app h2,.demo-app h3,.demo-app h4,.demo-app h5{font-family:var(--fb);font-weight:600;color:var(--ink);letter-spacing:0}
+.demo-app h2{font-size:1.25rem}.demo-app h3{font-size:1.08rem}.demo-app h4{font-size:1rem}
+.demo-app code,.demo-app pre{font-family:var(--fu)}
+.demo-app small{color:var(--mut)}
+
+/* panels: flat, ruled, no glass */
+.demo-app .board-panel,.demo-app .analysis-panel,.demo-app .reasoning-panel,.demo-app .benchmark-content,
+.demo-app .interpretability-content,.demo-app .interp-section,.demo-app .benchmark-info-card,
+.demo-app .metric-card,.demo-app .benchmark-visualization,.demo-app .benchmark-results,.demo-app .model-info,
+.demo-app .benchmark-progress-bar,.demo-app .benchmark-controls{
+  background:transparent;border:1px solid var(--rule);border-radius:3px}
+.demo-app .board-panel,.demo-app .analysis-panel,.demo-app .reasoning-panel{padding:16px}
+.demo-app .reasoning-panel{min-width:0}
+
+/* tabs */
+.demo-app .component-nav{position:static;padding:0;margin:0 0 16px;background:none;border-bottom:1px solid var(--ink)}
+.demo-app .component-nav-container{max-width:none}
+.demo-app .component-tab{background:none;color:var(--mut);font:14.5px/1 var(--fu);padding:12px 14px;min-height:0;border:0;flex:0 0 auto}
+.demo-app .component-tab.active{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--dot)}
+.demo-app .tab-badge{font:12px/1 var(--fu);color:var(--mut);background:none;border:0;padding:0;margin-left:6px;position:static}
+
+/* buttons and inputs follow the site's button */
+.demo-app button{font:500 14px/1 var(--fu);min-height:38px;padding:0 14px;border:1px solid var(--rule);
+  background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+.demo-app button:hover:not(:disabled){border-color:var(--ink);background:var(--bg)}
+.demo-app button.primary,.demo-app button.pri,.demo-app .benchmark-btn.primary,.demo-app .position-btn.primary{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.demo-app button.primary:hover:not(:disabled),.demo-app button.pri:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.demo-app button:disabled{opacity:.45;cursor:default}
+.demo-app .info-btn{min-height:0;width:20px;height:20px;padding:0;border-radius:50%;font-size:12px;background:none;border-color:var(--acc);color:var(--acc)}
+.demo-app .close-btn{min-height:0;padding:4px 10px;border:0;background:none;font-size:22px;color:var(--mut)}
+.demo-app input[type=text],.demo-app select,.demo-app #fen-input{font:14px/1.4 var(--fu);background:var(--bg);color:var(--ink);
+  border:1px solid var(--rule);border-radius:3px;padding:9px 10px;box-shadow:none}
+.demo-app input[type=text]:focus,.demo-app select:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--rule)}
+.demo-app input[type=range]{accent-color:var(--acc)}
+.demo-app .current-fen code,.demo-app #current-fen{background:var(--soft);color:var(--ink);overflow-wrap:anywhere;word-break:break-all}
+.demo-app .toggle-slider{background:var(--rule)}
+.demo-app .toggle-switch input:checked+.toggle-slider{background:var(--acc)}
+.demo-app .toggle-slider:before{background:var(--bg)}
+
+/* move list */
+.demo-app .move-item{background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0}
+.demo-app .move-item:hover{background:var(--soft)}
+.demo-app .move-bar{background:var(--soft);border-radius:0}
+.demo-app .move-bar-fill,.demo-app .legal-bar{background:var(--bar)}
+.demo-app .illegal-bar{background:var(--mark);opacity:.6}
+.demo-app .illegal-move .move-notation{color:var(--mark)}
+.demo-app .move-rank,.demo-app .move-score{color:var(--mut)}
+.demo-app .metric-value{color:var(--ink);font-family:var(--fu)}
+.demo-app .metric-label{color:var(--mut)}
+
+/* loading notice: inline instead of a full-screen black overlay */
+.demo-app .loading-overlay{position:static;inset:auto;z-index:auto;display:block;background:none;
+  border:1px solid var(--rule);border-left:2px solid var(--acc);border-radius:0;margin:0 0 16px;padding:12px 16px}
+.demo-app .loading-overlay.hidden{display:none}
+.demo-app .loading-content{max-width:none;padding:0;text-align:left}
+.demo-app .loading-content h2{color:var(--ink);font-size:1.05rem;margin:0 0 4px}
+.demo-app .loading-status{color:var(--ink);margin:0 0 4px}
+.demo-app .loading-details{color:var(--mut);margin:0 0 10px;font-size:13.5px}
+.demo-app .loading-spinner{width:18px;height:18px;border-width:2px;margin:0 0 8px;float:right}
+.demo-app .progress-bar{background:var(--soft);height:6px;border-radius:0}
+.demo-app .progress-fill{background:var(--acc);border-radius:0}
+.demo-app .gate .loading-spinner{display:none}
+.demo-app .gate.is-loading .loading-spinner{display:block}
+.demo-app .gate .progress-bar{display:none}
+.demo-app .gate button{margin-top:2px}
+
+/* modals keep their fixed position but drop the glass */
+.demo-app .modal{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.demo-app .modal-content{background:var(--bg);border:1px solid var(--ink);border-radius:3px;box-shadow:none;color:var(--ink)}
+
+/* chessboard.js squares in the site palette (light and dark) */
+.demo-app .white-1e1d7{background-color:light-dark(#eef0f2,#5d6670);color:light-dark(#6d6a64,#d7dbe0)}
+.demo-app .black-3c85d{background-color:light-dark(#b9c4d0,#39424b);color:light-dark(#3f4a55,#c7ccd2)}
+.demo-app .board-b72b1{border:1px solid var(--ink)}
+.demo-app .notation-322f9{font-family:var(--fu)}
+
+/* canvas charts are drawn by the demo JS on a dark background; flip them in light mode (CSS only) */
+:root:not([data-theme=dark]) .demo-app #accuracy-chart{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .demo-app #accuracy-chart{filter:none}}
+/* the attention-path canvas draws light lines on a transparent canvas: keep it on a dark plate in both themes */
+.demo-app #interp-paths{background:#1d1c1a}
+
+/* reasoning trace (RookWorld) */
+.demo-app .reasoning-trace{background:var(--soft);border-radius:0;font:13.5px/1.6 var(--fu);color:var(--ink)}
+.demo-app .bench-progress-h{margin:0 0 8px;color:var(--ink);font-size:.9rem}
+
+@media (max-width:760px){
+  main.demo-app{font-size:14px;padding:0 16px 8px}
+  .demo-app .reasoning-main{grid-template-columns:minmax(0,1fr)!important}
+  .demo-app .board-panel{max-width:none}
+  .demo-app .component-tab{padding:12px 10px}
+}
+
+/* layout fixes after the first screenshots */
+.demo-app .component-tabs{justify-content:flex-start;gap:4px}
+.demo-app .button-group{flex-wrap:wrap}
+.demo-app .button-group button{flex:1 1 auto}
+.demo-app .loading-details,.demo-app .loading-status{text-align:left}
+.demo-app .reasoning-content{padding:0}
+.demo-app .reasoning-content>.reasoning-header{display:none}  /* repeats the page intro */
+.demo-app .reasoning-panel .reasoning-header{border:0;background:none;padding:0;text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.demo-app .reasoning-panel .reasoning-header h3{margin:0}
+.demo-app .reasoning-status{border:0;background:none;padding:0;color:var(--mut);font-size:13.5px}
+.demo-app .trace-placeholder{color:var(--ink)}
+
+/* interpretability view on narrow screens */
+@media (max-width:760px){
+  .demo-app .interp-controls{grid-template-columns:minmax(0,1fr)}
+  .demo-app .interp-control-group{flex-wrap:wrap}
+  .demo-app .interp-input{flex:1 1 100%;width:100%}
+  .demo-app .interp-grid,.demo-app .interp-row-2{grid-template-columns:minmax(0,1fr)}
+  .demo-app .diagram-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .demo-app .diagram-grid button{min-height:32px;padding:0 4px}
+  .demo-app .lens-container{overflow-x:auto}
+  .demo-app .interp-canvas{max-width:100%;height:auto}
+}
+
+@media (max-width:360px){.demo-app .board-panel,.demo-app .board-container{padding-left:0;padding-right:0;border-left:0;border-right:0}}
